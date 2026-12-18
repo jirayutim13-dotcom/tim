@@ -1,96 +1,263 @@
+
 <!DOCTYPE html>
 <html lang="th">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>?????????????????????????????</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    }
-    body {
-      background-color: #f4f7f6;
-      color: #333;
-      line-height: 1.6;
-    }
-    header {
-      background: linear-gradient(135deg, #2b6cb0, #1a365d);
-      color: white;
-      text-align: center;
-      padding: 4rem 1.5rem;
-    }
-    header h1 {
-      font-size: 2.2rem;
-      margin-bottom: 0.5rem;
-    }
-    header p {
-      font-size: 1.1rem;
-      opacity: 0.9;
-    }
-    .container {
-      max-width: 900px;
-      margin: 2rem auto;
-      padding: 0 1.5rem;
-    }
-    .card {
-      background: white;
-      border-radius: 10px;
-      padding: 2rem;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-      margin-bottom: 1.5rem;
-    }
-    .card h2 {
-      color: #2b6cb0;
-      margin-bottom: 0.8rem;
-    }
-    .btn {
-      display: inline-block;
-      background-color: #2b6cb0;
-      color: white;
-      text-decoration: none;
-      padding: 0.7rem 1.5rem;
-      border-radius: 6px;
-      margin-top: 1rem;
-      transition: background 0.2s;
-    }
-    .btn:hover {
-      background-color: #1e4e8c;
-    }
-    footer {
-      text-align: center;
-      padding: 2rem;
-      color: #666;
-      font-size: 0.9rem;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio | ไอติม</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+body {
+  font-family: Tahoma, sans-serif;
+  background: #f4faff;
+  color: #34445a;
+  line-height: 1.8;
+}
+nav {
+  background: white;
+  padding: 15px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 3px 15px #00000010;
+}
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+  color: #279bd2;
+}
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 22px;
+}
+nav a {
+  text-decoration: none;
+  color: #44546a;
+  font-weight: bold;
+}
+nav a:hover { color: #ed658b; }
+
+section {
+  padding: 75px 10%;
+  scroll-margin-top: 65px;
+}
+.hero {
+  background: linear-gradient(135deg,#bde9ff,#ffd9e8);
+  min-height: 450px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.tag {
+  display: inline-block;
+  background: white;
+  color: #2499cf;
+  padding: 6px 18px;
+  border-radius: 30px;
+  font-size: 14px;
+}
+.hero h1 {
+  font-size: 55px;
+  color: #e75b82;
+  margin: 12px 0;
+}
+.hero h2 { color: #247fab; }
+.hero p { margin-top: 15px; }
+.btn {
+  display: inline-block;
+  background: #299ed4;
+  color: white;
+  padding: 10px 25px;
+  margin-top: 25px;
+  border-radius: 30px;
+  text-decoration: none;
+}
+.heading {
+  text-align: center;
+  color: #269bd0;
+  font-size: 32px;
+  margin-bottom: 35px;
+}
+.about {
+  background: white;
+  text-align: center;
+}
+.about p {
+  max-width: 650px;
+  margin: auto;
+}
+.skills {
+  background: #e7f6ff;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
+}
+.card {
+  background: white;
+  padding: 30px 15px;
+  text-align: center;
+  border-radius: 18px;
+  box-shadow: 0 5px 20px #00000008;
+  transition: .3s;
+}
+.card:hover {
+  transform: translateY(-7px);
+}
+.card .emoji {
+  font-size: 48px;
+}
+.card h3 { color: #e96889; }
+.achievement {
+  background: white;
+  text-align: center;
+}
+.award {
+  background: linear-gradient(135deg,#ffe2e9,#fff0d9);
+  padding: 40px;
+  border-radius: 20px;
+  max-width: 600px;
+  margin: auto;
+}
+.award h3 {
+  color: #dc6583;
+  font-size: 27px;
+}
+.goal {
+  background: linear-gradient(135deg,#ffebdf,#ffdae8);
+  text-align: center;
+}
+.goal h2 {
+  color: #e47a38;
+  font-size: 38px;
+}
+footer {
+  background: #269bd0;
+  color: white;
+  text-align: center;
+  padding: 25px;
+}
+@media(max-width:700px) {
+  nav {
+    flex-direction: column;
+    gap: 8px;
+  }
+  nav ul {
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    font-size: 13px;
+  }
+  section { padding: 55px 6%; }
+  .hero h1 { font-size: 42px; }
+  .cards { grid-template-columns: 1fr; }
+  .goal h2 { font-size: 30px; }
+}
+</style>
 </head>
 <body>
 
-  <header>
-    <h1>?????????????????????????????</h1>
-    <p>??????????????????? GitHub Pages ???????????????????</p>
-  </header>
+<nav>
+  <div class="logo">🍦 PORTFOLIO</div>
+  <ul>
+    <li><a href="#home">หน้าแรก</a></li>
+    <li><a href="#about">แนะนำตัว</a></li>
+    <li><a href="#skills">ทักษะ</a></li>
+    <li><a href="#works">ผลงาน</a></li>
+    <li><a href="#goal">เป้าหมาย</a></li>
+  </ul>
+</nav>
 
-  <main class="container">
-    <section class="card">
-      <h2>????????????????????</h2>
-      <p>???????????????????????? (index.html) ????????????????????? ?? ???????????????????????????? ???????????????????????????????</p>
-      <a href="#contact" class="btn">???????????????</a>
-    </section>
+<section class="hero" id="home">
+  <div>
+    <span class="tag">WELCOME TO MY PORTFOLIO</span>
+    <h2>สวัสดี! เราชื่อ</h2>
+    <h1>ไอติม 🍦</h1>
+    <h2>นักเรียนชั้นมัธยมศึกษาปีที่ 2</h2>
+    <p>ชอบความสนุกสนาน สนใจกีฬา และชอบเรียนรู้สิ่งใหม่ ๆ</p>
+    <a href="#about" class="btn">รู้จักฉันมากขึ้น →</a>
+  </div>
+</section>
 
-    <section class="card" id="contact">
-      <h2>????????????</h2>
-      <p>?????: example@email.com</p>
-      <p>???????: ?????????</p>
-    </section>
-  </main>
+<section class="about" id="about">
+  <h2 class="heading">👋 แนะนำตัว</h2>
+  <p>
+    สวัสดีค่ะ/ครับ เราชื่อไอติม
+    เป็นนักเรียนชั้นมัธยมศึกษาปีที่ 2
+    เป็นคนที่ชอบความสนุกสนาน
+    ชอบทำกิจกรรมและเล่นกีฬา
+    มีความตั้งใจที่จะพัฒนาตัวเอง
+    และทำตามความฝันในอนาคต
+  </p>
+</section>
 
-  <footer>
-    <p>&copy; 2026 ?????????????? | ??????? GitHub Pages</p>
-  </footer>
+<section class="skills" id="skills">
+  <h2 class="heading">⭐ ทักษะของฉัน</h2>
+  <div class="cards">
+    <div class="card">
+      <div class="emoji">🏐</div>
+      <h3>วอลเลบอล</h3>
+      <p>ทักษะด้านกีฬา</p>
+    </div>
+    <div class="card">
+      <div class="emoji">🥊</div>
+      <h3>คีตะมวยไทย</h3>
+      <p>ทักษะด้านกีฬา</p>
+    </div>
+    <div class="card">
+      <div class="emoji">⚽</div>
+      <h3>ฟุตบอล</h3>
+      <p>ทักษะด้านกีฬา</p>
+    </div>
+  </div>
+</section>
+
+<section class="achievement" id="works">
+  <h2 class="heading">🏆 ผลงานของฉัน</h2>
+  <div class="award">
+    <div style="font-size:65px">🏆</div>
+    <h3>ชนะเลิศคีตะมวยไทย</h3>
+    <p>ผลงานที่ภาคภูมิใจและเป็นความสำเร็จของฉัน</p>
+  </div>
+</section>
+
+<section class="goal" id="goal">
+  <h2 class="heading">🎯 เป้าหมายในอนาคต</h2>
+  <div style="font-size:65px">👮</div>
+  <h2>อยากเป็นตำรวจ</h2>
+  <p>
+    ตั้งใจเรียน พัฒนาตัวเอง
+    และมุ่งมั่นทำตามความฝัน
+    เพื่อเติบโตเป็นตำรวจในอนาคต
+  </p>
+</section>
+
+<footer>
+  <h3>💙 THANK YOU 💗</h3>
+  <p>ขอบคุณที่เข้ามาชม Portfolio ของไอติม</p>
+</footer>
+
+<script>
+document.querySelectorAll('nav a').forEach(link => {
+  link.addEventListener('click', function() {
+    document.querySelectorAll('nav a').forEach(a => {
+      a.style.color = '#44546a';
+    });
+    this.style.color = '#e75b82';
+  });
+});
+</script>
 
 </body>
 </html>
